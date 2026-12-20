@@ -4,6 +4,14 @@ class Person:
         self.email = email
 
     @property
+    def name(self) -> str:
+        return self._name
+    @name.setter
+    def name(self, value: str):
+        if not value:
+            raise ValueError("Name cannot be empty")
+        self._name = value
+    @property
     def email(self) -> str:
         return self._email   
 
